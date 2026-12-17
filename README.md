@@ -2,7 +2,7 @@
 
 Production-ready setup for a protein–ligand molecular dynamics simulation.
 The system has already been solvated, neutralised, energy-minimised and
-equilibrated (NVT + NPT).
+equilibrated (NVT + NPT).Production MD with 10ns has not been done yet .
 
 ## System
 
