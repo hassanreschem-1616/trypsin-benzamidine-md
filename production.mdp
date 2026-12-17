@@ -1,0 +1,55 @@
+; production.mdp - Production MD, trypsin-benzamidine complex (NPT)
+; Amber99SB-ILDN + TIP3P, continues from npt equilibration
+
+; Run control
+integrator              = md
+dt                      = 0.002          ; 2 fs
+nsteps                  = 5000000        ; 10 ns (increase for longer runs)
+
+; Continuation from NPT
+continuation            = yes
+gen_vel                 = no
+
+; Output
+nstxout-compressed      = 5000           ; frame every 10 ps -> 1000 frames
+compressed-x-grps       = System
+nstenergy               = 5000
+nstlog                  = 5000
+nstcalcenergy           = 100
+
+; Bonds
+constraint_algorithm    = lincs
+constraints             = h-bonds
+lincs_iter              = 1
+lincs_order             = 4
+
+; Neighbor searching / nonbonded
+cutoff-scheme           = Verlet
+nstlist                 = 20
+rcoulomb                = 1.0
+rvdw                    = 1.0
+coulombtype             = PME
+pme_order               = 4
+fourierspacing          = 0.16
+DispCorr                = EnerPres
+
+; Temperature coupling (300 K)
+tcoupl                  = V-rescale
+tc-grps                 = Protein MOL Water_and_ions
+tau_t                   = 0.1   0.1   0.1
+ref_t                   = 300   300   300
+
+; Pressure coupling (1 bar)
+pcoupl                  = C-rescale
+pcoupltype              = isotropic
+tau_p                   = 2.0
+ref_p                   = 1.0
+compressibility         = 4.5e-5
+
+; Periodic boundary conditions
+pbc                     = xyz
+
+; Remove COM motion
+comm-mode               = Linear
+nstcomm                 = 100
+comm-grps               = System

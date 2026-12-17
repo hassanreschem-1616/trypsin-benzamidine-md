@@ -1,0 +1,12 @@
+# GROMACS outputs / backups
+*.xtc
+*.trr
+*.tpr
+*.edr
+*.log
+*.xvg
+#*#
+*.cpt.bak
+*_prev.cpt
+production.cpt
+production.gro
